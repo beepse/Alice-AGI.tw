@@ -1,0 +1,11 @@
+[Unit]
+Description=Alice Pipeline Reconciler timer (every 5 min)
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=5min
+AccuracySec=10s
+Persistent=true
+
+[Install]
+WantedBy=timers.target

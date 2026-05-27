@@ -1,0 +1,16 @@
+[Unit]
+Description=Alice Watchdog (gateway + cloudflared + ollama + vLLM)
+After=network-online.target alice-openclaw-gateway.service alice-cloudflared.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=./alice-watchdog.sh
+Restart=always
+RestartSec=10
+StandardOutput=append:~/.alice-agi/logs/alice-watchdog.stdout.log
+StandardError=append:~/.alice-agi/logs/alice-watchdog.stderr.log
+# Watchdog itself shouldn't die quietly; if it does, systemd restarts it.
+
+[Install]
+WantedBy=default.target

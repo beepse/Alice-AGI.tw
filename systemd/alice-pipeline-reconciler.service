@@ -1,0 +1,8 @@
+[Unit]
+Description=Alice Pipeline Reconciler (5-min health + queue check)
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 ./alice_pipeline_reconciler.py --once
+StandardOutput=append:~/.alice-agi/logs/alice-pipeline-reconciler.stdout.log
+StandardError=append:~/.alice-agi/logs/alice-pipeline-reconciler.stderr.log

@@ -1,0 +1,17 @@
+[Unit]
+Description=Alice Filename Structurer (off-peak LLM batch)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+Nice=10
+IOSchedulingClass=idle
+ExecStart=/usr/bin/python3 ./alice_filename_structurer.py --loop
+Restart=always
+RestartSec=30
+StandardOutput=append:~/.alice-agi/logs/alice-filename-structurer.stdout.log
+StandardError=append:~/.alice-agi/logs/alice-filename-structurer.stderr.log
+
+[Install]
+WantedBy=default.target

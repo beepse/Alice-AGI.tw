@@ -1,0 +1,16 @@
+[Unit]
+Description=Alice Drive Change Poller
+After=network-online.target alice-openclaw-gateway.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+EnvironmentFile=~/.alice-agi/sandbox/oauth-openclaw/oauth-sandbox.env
+ExecStart=/usr/bin/python3 ./alice_drive_poller.py --loop
+Restart=always
+RestartSec=30
+StandardOutput=append:~/.alice-agi/logs/alice-drive-poller.stdout.log
+StandardError=append:~/.alice-agi/logs/alice-drive-poller.stderr.log
+
+[Install]
+WantedBy=default.target

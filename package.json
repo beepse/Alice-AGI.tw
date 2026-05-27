@@ -1,0 +1,14 @@
+{
+  "name": "alice-agi",
+  "version": "0.1.0",
+  "description": "LLM-as-router AI assistant toolbox: search, scrape, browser automation, async jobs, group isolation, paginator",
+  "license": "MIT",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node src/alice_soak_1000.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.0.0",
+    "playwright-core": "^1.40.0"
+  }
+}
